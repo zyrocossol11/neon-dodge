@@ -170,10 +170,16 @@ if __name__ == "__main__":
     assert len(save["missions"]) == MISSION_SLOTS
 
     # --- cumulative completion auto-detects current save total
-    save["missions"][0] = {
-        "template_id": "total_coins", "text": "Collect {n} coins (lifetime)",
-        "metric": "total_coins", "target": 1000, "progress": 0, "reward": 200,
-    }
+    # Overwrite ALL slots with controlled missions so nothing random can
+    # accidentally complete when lifetime_coins changes.
+    save["missions"] = [
+        {"template_id": "total_coins", "text": "Collect {n} coins (lifetime)",
+         "metric": "total_coins", "target": 1000, "progress": 0, "reward": 200},
+        {"template_id": "score", "text": "Score {n} points",
+         "metric": "score", "target": 999999, "progress": 0, "reward": 1},
+        {"template_id": "score", "text": "Score {n} points",
+         "metric": "score", "target": 999999, "progress": 0, "reward": 1},
+    ]
     save["lifetime_coins"] = 500
     completed = check_progress(save, {})
     assert not completed, "500/1000 should not complete"
