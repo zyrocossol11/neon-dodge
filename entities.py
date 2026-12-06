@@ -463,6 +463,6 @@ if __name__ == "__main__":
         obj.draw(surf)
         obj.draw(surf, 15, 15)
 
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")
     pygame.quit()

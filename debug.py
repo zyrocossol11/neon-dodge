@@ -15,12 +15,19 @@ Commands
     python debug.py cheats on|off    Toggle save["settings"]["debug_cheats"].
     python debug.py dump-config      Print balance-relevant config values.
 
-Exit codes: 0 success · 1 check/test failed · 2 usage error.
+Exit codes: 0 success * 1 check/test failed * 2 usage error.
 
 Run this before every commit or PyInstaller build. Takes ~2 seconds.
 """
 
 import os
+os.environ["PYTHONIOENCODING"] = "utf-8"
+os.environ["PYTHONUTF8"] = "1"
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 import sys
 import json
 import time
@@ -30,6 +37,16 @@ import traceback
 # Headless pygame for anything that needs it
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+
+# Windows CI (cp1252) can't encode [OK]/[FAIL] — force UTF-8 everywhere
+import io as _io
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+os.environ.setdefault("PYTHONUTF8", "1")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -58,14 +75,14 @@ def _cyan(t):   return _c(t, "36")
 def _dim(t):    return _c(t, "90")
 def _bold(t):   return _c(t, "1")
 
-def _ok(msg):   print(f"  {_green('✓')} {msg}")
-def _fail(msg): print(f"  {_red('✗')} {msg}")
+def _ok(msg):   print(f"  {_green('[OK]')} {msg}")
+def _fail(msg): print(f"  {_red('[FAIL]')} {msg}")
 def _warn(msg): print(f"  {_yellow('!')} {msg}")
-def _info(msg): print(f"  {_dim('·')} {msg}")
+def _info(msg): print(f"  {_dim('*')} {msg}")
 
 
 # ---------------------------------------------------------------- check
-def cmd_check():
+def cmd_check(_args=None):
         # 0. encoding pre-flight
     print(_cyan("\n[0/3] Encoding"))
     bad_enc = []
@@ -214,15 +231,15 @@ def cmd_check():
     print()
     if total_fails == 0:
         print(_green(_bold(
-            f"✓ check passed — {len(REQUIRED_FILES)} files, "
+            f"[OK] check passed — {len(REQUIRED_FILES)} files, "
             f"{len(MODULES)} modules, config clean")))
         return 0
-    print(_red(_bold(f"✗ check failed — {total_fails} issue(s)")))
+    print(_red(_bold(f"[FAIL] check failed — {total_fails} issue(s)")))
     return 1
 
 
 # ---------------------------------------------------------------- test
-def cmd_test():
+def cmd_test(_args=None):
     """Run every module's __main__ block as a subprocess."""
     print(_bold("=== test ==="))
     fails = 0
@@ -259,15 +276,15 @@ def cmd_test():
     print()
     if fails == 0:
         print(_green(_bold(
-            f"✓ all {len(TESTABLE_MODULES)} self-tests passed "
+            f"[OK] all {len(TESTABLE_MODULES)} self-tests passed "
             f"in {total_ms}ms")))
         return 0
-    print(_red(_bold(f"✗ {fails} self-test(s) failed")))
+    print(_red(_bold(f"[FAIL] {fails} self-test(s) failed")))
     return 1
 
 
 # ---------------------------------------------------------------- smoke
-def cmd_smoke():
+def cmd_smoke(_args=None):
     """Boot the game headless, tick 5s of menu + play, verify no exceptions."""
     print(_bold("=== smoke ==="))
     try:
@@ -298,7 +315,7 @@ def cmd_smoke():
         _ok(f"booted, played 5s, no exceptions  (score={g.score}, "
             f"level={g.level}, blocks={len(g.blocks)})")
         pygame.quit()
-        print(_green(_bold("✓ smoke passed")))
+        print(_green(_bold("[OK] smoke passed")))
         return 0
     except Exception as e:
         _fail(f"smoke failed: {e}")
@@ -517,7 +534,7 @@ def cmd_all(args):
 
     print(_bold("=== summary ==="))
     for name, rc in (("check", rc1), ("test", rc2), ("smoke", rc3)):
-        mark = _green("✓") if rc == 0 else _red("✗")
+        mark = _green("[OK]") if rc == 0 else _red("[FAIL]")
         print(f"  {mark} {name}")
     print(f"\n  total {elapsed}ms")
     return max(rc1, rc2, rc3)

@@ -781,7 +781,7 @@ class GameOverOverlay:
         done = self.rs.get("missions_completed", [])
         y = 350
         for label in done[:3]:
-            txt = FONTS["tiny"].render(f"✓ {label}", True, COLOR_GREEN)
+            txt = FONTS["tiny"].render(f"[OK] {label}", True, COLOR_GREEN)
             surf.blit(txt, (WIDTH // 2 - txt.get_width() // 2, y))
             y += 20
 
@@ -987,6 +987,6 @@ if __name__ == "__main__":
 
     HUD().draw(screen, _FakeGame())
 
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")
     pygame.quit()

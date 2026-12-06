@@ -41,12 +41,16 @@ jobs:
         env:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: '1'
 
       - name: Build
         run: python ship.py --quick
         env:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: '1'
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

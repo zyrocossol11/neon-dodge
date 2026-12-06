@@ -197,5 +197,5 @@ if __name__ == "__main__":
     m = {"progress": 500, "target": 1000}
     assert abs(mission_progress_ratio(m) - 0.5) < 1e-6
 
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")

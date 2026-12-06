@@ -231,5 +231,5 @@ if __name__ == "__main__":
     save["character"] = "unknown"
     assert get_active_character(save)["id"] == CHARACTERS[0]["id"]
 
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")

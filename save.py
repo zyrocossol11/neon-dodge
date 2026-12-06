@@ -270,5 +270,5 @@ if __name__ == "__main__":
         try: os.remove(_p)
         except FileNotFoundError: pass
 
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")

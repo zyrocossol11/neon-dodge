@@ -620,6 +620,6 @@ if __name__ == "__main__":
                     'sfx_volume': 0.9, 'muted': False})
 
     shutdown_audio()
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")
     pygame.quit()

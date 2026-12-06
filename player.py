@@ -493,6 +493,6 @@ if __name__ == "__main__":
     p.draw(screen)
     p.draw(screen, 10, 10)
 
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")
     pygame.quit()

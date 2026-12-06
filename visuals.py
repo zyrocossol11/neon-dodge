@@ -296,6 +296,6 @@ if __name__ == "__main__":
     assert c == (127, 127, 127), "lerp_color midpoint wrong"
 
     warm_cache()
-    print("  ✓ all assertions passed")
+    print("  [OK] all assertions passed")
     print("Done.")
     pygame.quit()
