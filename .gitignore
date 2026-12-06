@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+build_icons/
+*.spec
+
+# Release archives (upload these, don't commit them)
+NeonDodge-*.zip
+NeonDodge-*.tar.gz
+
+# User-specific / local files
+.DS_Store
+Thumbs.db
+neon_dodge_save.json
+*.corrupt.*
+
+# OS-level editor noise
+*.swp
+*~
