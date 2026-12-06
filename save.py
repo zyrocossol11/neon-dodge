@@ -229,7 +229,10 @@ if __name__ == "__main__":
     import tempfile as _tf
     SAVE_FILE = os.path.join(_tf.gettempdir(), "_neon_dodge_test_save.json")
     LEGACY_HS_FILE = os.path.join(_tf.gettempdir(), "_neon_dodge_test_legacy.json")
-    for _p in (SAVE_FILE, LEGACY_HS_FILE, SAVE_FILE + ".tmp"):
+    LEGACY_SAVE_FILE = os.path.join(_tf.gettempdir(), "_neon_dodge_test_legacy_save.json")
+    LEGACY_SAVE_FILE = os.path.join(_tf.gettempdir(), "_neon_dodge_test_legacy_save.json")
+    LEGACY_SAVE_FILE = os.path.join(_tf.gettempdir(), "_neon_dodge_test_legacy_save.json")
+    for _p in (SAVE_FILE, LEGACY_HS_FILE, LEGACY_SAVE_FILE, SAVE_FILE + ".tmp"):
         try: os.remove(_p)
         except FileNotFoundError: pass
 
@@ -263,7 +266,7 @@ if __name__ == "__main__":
     assert "first_dash" in s2["achievements"], "achievement not persisted"
     assert s2["leaderboard"][0]["score"] == 12345, "leaderboard not persisted"
 
-    for _p in (SAVE_FILE, LEGACY_HS_FILE, SAVE_FILE + ".tmp"):
+    for _p in (SAVE_FILE, LEGACY_HS_FILE, LEGACY_SAVE_FILE, SAVE_FILE + ".tmp"):
         try: os.remove(_p)
         except FileNotFoundError: pass
 

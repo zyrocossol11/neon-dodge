@@ -316,7 +316,7 @@ from pathlib import Path as _Path
 
 
 def _user_data_dir():
-    """Return a writable per-user directory, OS-appropriate.
+    r"""Return a writable per-user directory, OS-appropriate.
 
     Linux:   $XDG_DATA_HOME/NeonDodge   (~/.local/share/NeonDodge)
     macOS:   ~/Library/Application Support/NeonDodge

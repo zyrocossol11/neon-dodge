@@ -61,12 +61,32 @@ def _init_pygame():
 
 
 def _set_window(fullscreen):
-    """Return the new display surface, or None on failure."""
-    flags = (pygame.FULLSCREEN | pygame.SCALED) if fullscreen else 0
+    """Return the new display surface, or None on failure.
+
+    macOS + SDL 2.28 has a known issue where FULLSCREEN|SCALED fails on
+    some Retina displays ("failed to create renderer"). Try combined,
+    then fullscreen alone, then windowed — never crash, never spam.
+    """
+    if not fullscreen:
+        try:
+            return pygame.display.set_mode((WIDTH, HEIGHT))
+        except pygame.error as e:
+            print(f"[main] windowed mode failed: {e}")
+            return None
+
+    attempts = [pygame.FULLSCREEN | pygame.SCALED, pygame.FULLSCREEN]
+    for flags in attempts:
+        try:
+            return pygame.display.set_mode((WIDTH, HEIGHT), flags)
+        except pygame.error:
+            pass
+
+    # Both fullscreen modes failed — fall back to windowed, report once
+    print("[main] fullscreen unavailable on this display, using windowed")
     try:
-        return pygame.display.set_mode((WIDTH, HEIGHT), flags)
+        return pygame.display.set_mode((WIDTH, HEIGHT))
     except pygame.error as e:
-        print("[main] display mode change failed:", e)
+        print(f"[main] windowed fallback failed: {e}")
         return None
 
 
